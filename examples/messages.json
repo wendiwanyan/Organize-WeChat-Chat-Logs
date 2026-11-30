@@ -1,0 +1,11 @@
+{
+  "messages": [
+    {"conversation":"filehelper","id":"demo-001","timestamp":"2026-11-23T09:00:00-08:00","type":"text","text":"想做一个每周回顾工具，重点不是压缩文字，而是找出反复出现的想法。"},
+    {"conversation":"filehelper","id":"demo-002","timestamp":"2026-11-25T15:20:00-08:00","type":"link","text":"收藏一篇文章，之后看看它的观点是否能用于周回顾。https://example.invalid/weekly-review"},
+    {"conversation":"filehelper","id":"demo-003","timestamp":"2026-11-27T10:00:00-08:00","type":"image","text":"[图片] 示例：读书笔记截图。此样例没有附真实图片，不能分析图片内容。","attachments":[]},
+    {"conversation":"filehelper","id":"demo-004","timestamp":"2026-11-28T18:30:00-08:00","type":"text","text":"下周找一个晚上验证文件传输助手导入，先只看10条。AI总结必须能点回原始记录。"},
+    {"conversation":"filehelper","id":"demo-old","timestamp":"2026-11-01T09:00:00-08:00","text":"这是一条窗口外的样例，应该被过滤。"},
+    {"conversation":"friend-example","id":"demo-other","timestamp":"2026-11-28T09:00:00-08:00","text":"这是其他会话的虚构样例，绝不应进入周报输入。"},
+    {"conversation":"filehelper","id":"demo-future","timestamp":"2026-12-01T09:00:00-08:00","text":"这是一条未来样例，应该被过滤。"}
+  ]
+}

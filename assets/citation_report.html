@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-@@STYLE_HASH@@'; script-src 'sha256-@@SCRIPT_HASH@@'; base-uri 'none'; object-src 'none'; form-action 'none'">
+<title>@@TITLE@@</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --page: #f5f5f1;
+  --panel: #ffffff;
+  --soft: #f0f3f1;
+  --ink: #202b29;
+  --muted: #596861;
+  --line: #d5ded8;
+  --accent: #17624c;
+  --accent-soft: #e5f3eb;
+  --focus: #126bab;
+  --target: #b76a13;
+  --target-bg: #fff5dc;
+  --shadow: 0 12px 38px rgb(20 40 30 / 18%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-size: 16px;
+  line-height: 1.75;
+  background: var(--page);
+  color: var(--ink);
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 4px; }
+.skip-link { position: fixed; z-index: 20; top: .6rem; left: 1rem; padding: .6rem 1rem; background: var(--panel); transform: translateY(-160%); }
+.skip-link:focus { transform: none; }
+.page-header, .report-layout, .page-footer { width: min(87rem, 100% - 3rem); margin-inline: auto; }
+.page-header { padding-block: 2.5rem 1.6rem; }
+.page-header h1 { margin: 0 0 .75rem; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.35; letter-spacing: -.025em; }
+.page-header p { margin: .4rem 0; max-width: 75ch; }
+.page-header small, .usage-note, .page-footer { color: var(--muted); }
+.usage-note { font-size: .9rem; }
+.eyebrow { color: var(--accent); font-size: .78rem; font-weight: 700; letter-spacing: .07em; }
+.report-subtitle { color: var(--muted); }
+.report-meta { color: var(--muted); font-size: .78rem; overflow-wrap: anywhere; }
+.report-stats { display: flex; flex-wrap: wrap; gap: .45rem .6rem; margin-block: 1rem; }
+.report-stats > span { padding: .15rem .65rem; border: 1px solid var(--line); border-radius: 2rem; background: var(--panel); font-size: .78rem; }
+.report-stats > .privacy-badge { color: var(--target); }
+.lead-card { padding: 1.1rem 1.2rem .3rem; border-radius: .7rem; border: 1px solid var(--line); background: var(--accent-soft); }
+#summary .lead-card h2 { margin-top: .5rem; font-size: 1.22rem; }
+.review-section { margin-top: 2.2rem; }
+.insight-card { padding-block: .7rem 1rem; border-bottom: 1px solid var(--line); }
+.insight-card:last-child { border-bottom: 0; padding-bottom: 0; }
+.kind-badge { display: inline-block; padding: .02rem .4rem; border-radius: .25rem; background: var(--soft); color: var(--muted); font-size: .72rem; }
+#summary .insight-card h3 { margin-block: .4rem .6rem; }
+.section-description { color: var(--muted); font-size: .88rem; }
+.report-notes { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; }
+.report-notes > summary { cursor: pointer; color: var(--ink); font-size: .95rem; font-weight: 650; }
+.report-layout { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(23rem, .92fr); align-items: start; gap: 1.5rem; }
+.summary-panel, .sources-panel { min-width: 0; background: var(--panel); border: 1px solid var(--line); border-radius: 1rem; }
+.summary-panel { padding: clamp(1.15rem, 2.5vw, 2.1rem); overflow-wrap: anywhere; }
+.section-kicker { margin: 0 0 1.25rem; color: var(--muted); font-size: .8rem; font-weight: 650; letter-spacing: .1em; }
+#summary h2 { margin: 1.8rem 0 .7rem; font-size: 1.35rem; line-height: 1.5; }
+#summary h2:first-of-type { margin-top: 0; }
+#summary h3 { font-size: 1.08rem; margin: 1.4rem 0 .5rem; }
+#summary p, #summary ul, #summary ol { margin-block: .7rem 1.1rem; }
+#summary li + li { margin-top: .5rem; }
+#summary ul, #summary ol { padding-left: 1.5rem; }
+#summary blockquote { margin-inline: 0; padding: .2rem 1rem; border-left: 3px solid var(--line); color: var(--muted); }
+#summary table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+#summary th, #summary td { padding: .5rem .7rem; border: 1px solid var(--line); text-align: left; }
+.citation { display: inline; padding: .12rem .18rem; border-radius: .25rem; font-size: .85em; font-weight: 650; text-decoration: none; white-space: nowrap; scroll-margin-block: 5rem; }
+.citation:hover, .citation:focus-visible { background: var(--accent-soft); text-decoration: underline; }
+.citation:target { background: var(--target-bg); outline: 2px solid var(--target); outline-offset: 3px; }
+.sources-panel { position: sticky; top: 1rem; display: flex; flex-direction: column; max-height: calc(100vh - 2rem); max-height: calc(100dvh - 2rem); }
+.sources-tools { padding: 1.15rem 1.15rem .85rem; flex: 0 0 auto; border-bottom: 1px solid var(--line); }
+.sources-tools h2 { margin: 0; font-size: 1.15rem; }
+.sources-tools p { margin: .35rem 0 0; font-size: .85rem; color: var(--muted); }
+.search-tools { margin-top: .85rem; }
+.search-tools label { display: block; margin-bottom: .3rem; font-size: .85rem; font-weight: 600; }
+#source-search { display: block; width: 100%; min-height: 2.75rem; padding: .55rem .7rem; border: 1px solid var(--line); border-radius: .5rem; background: var(--panel); color: var(--ink); font: inherit; font-size: .95rem; }
+#source-search::placeholder { color: var(--muted); opacity: 1; }
+.source-list { min-height: 0; padding: 1rem; overflow-y: auto; overscroll-behavior-y: auto; scrollbar-gutter: stable; scroll-padding-block: 1rem; }
+.source-card { margin: 0 0 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: .7rem; background: var(--panel); overflow-wrap: anywhere; scroll-margin-block: 1rem; }
+.source-card:last-child { margin-bottom: 0; }
+.source-card > header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .75rem; }
+.source-label { font-size: .88rem; font-weight: 650; }
+.source-kind { padding: .05rem .45rem; border-radius: .3rem; background: var(--soft); color: var(--muted); font-size: .75rem; }
+.original-text { margin: .85rem 0 1rem; white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; font: inherit; line-height: 1.85; }
+.source-card > footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: .45rem .85rem; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .8rem; }
+.source-card > footer small { color: var(--muted); font-size: inherit; }
+.source-back { font-weight: 650; }
+.backlinks { display: flex; flex-wrap: wrap; gap: .4rem .75rem; }
+.source-card:target, .source-card.is-active { border-color: var(--target); background: var(--target-bg); box-shadow: inset 3px 0 0 var(--target); }
+.source-card:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+#source-empty { margin: 0; padding: 1rem 1.2rem 1.5rem; color: var(--muted); }
+.page-footer { padding-block: 1.5rem 2.5rem; font-size: .82rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+#citation-tooltip { position: fixed; z-index: 30; inset: auto; width: 27rem; max-width: calc(100vw - 1.5rem); max-height: min(27rem, calc(100vh - 1.5rem)); max-height: min(27rem, calc(100dvh - 1.5rem)); overflow: auto; overscroll-behavior: contain; padding: 1rem 1.1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--panel); color: var(--ink); box-shadow: var(--shadow); font-size: .92rem; line-height: 1.8; overflow-wrap: anywhere; user-select: text; }
+.tooltip-date { margin-bottom: .55rem; font-size: .8rem; font-weight: 650; color: var(--muted); }
+.tooltip-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) {
+  :root { --page: #141b19; --panel: #1c2522; --soft: #29362f; --ink: #e0e9e3; --muted: #afc0b6; --line: #3e5147; --accent: #8ed8b4; --accent-soft: #284637; --focus: #8bc9ff; --target: #e7b56d; --target-bg: #382e20; --shadow: 0 12px 38px rgb(0 0 0 / 45%); }
+}
+@media (max-width: 55rem) {
+  .page-header, .report-layout, .page-footer { width: min(100% - 1.5rem, 48rem); }
+  .page-header { padding-block: 1.5rem 1.1rem; }
+  .report-layout { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; }
+  .sources-panel { position: static; max-height: none; }
+  .source-list { overflow: visible; scrollbar-gutter: auto; }
+  .source-card { scroll-margin-block: .75rem; }
+  .citation { padding-block: .25rem; }
+}
+@media (max-height: 30rem) {
+  .sources-panel { position: static; max-height: none; }
+  .source-list { overflow: visible; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation: none !important; transition: none !important; }
+}
+@media print {
+  :root { color-scheme: light; --page: white; --panel: white; --ink: black; --muted: #444; --line: #aaa; --accent: #174a37; --target-bg: white; }
+  .page-header, .report-layout, .page-footer { width: 100%; }
+  .report-layout { display: block; }
+  .sources-panel { position: static; max-height: none; margin-top: 1.5rem; }
+  .source-list { overflow: visible; }
+  .source-card { break-inside: avoid; }
+  .search-tools, #citation-tooltip, .skip-link { display: none !important; }
+  .summary-panel, .sources-panel { border: 0; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#summary">跳到观点整理</a>
+<header class="page-header">
+<div class="header-content">@@HEADER@@</div>
+<p class="usage-note">悬停或聚焦引用编号可预览原话；点击编号跳到原文，再用“返回刚才观点”回到整理。预览可滚动、可选字；键盘可按 Alt+↓ 进入预览，Esc 关闭。</p>
+</header>
+<div class="report-layout">
+<main id="summary" class="summary-panel" tabindex="-1" aria-label="观点整理">
+<p class="section-kicker" aria-hidden="true">观点整理</p>
+@@SUMMARY@@
+</main>
+<aside class="sources-panel" aria-labelledby="sources-heading">
+<div class="sources-tools">
+<h2 id="sources-heading">原话核对</h2>
+<p id="source-count" aria-live="polite" aria-atomic="true">原文按本次取样顺序列出。</p>
+<div class="search-tools" id="source-search-tools" hidden>
+<label for="source-search">查找原话、日期或编号</label>
+<input id="source-search" type="search" placeholder="输入关键词，空格分隔多个词" autocomplete="off" spellcheck="false" aria-controls="source-list" aria-describedby="source-count" disabled>
+</div>
+</div>
+<div id="source-list" class="source-list">@@SOURCES@@</div>
+<p id="source-empty" hidden>没有匹配的原文。请换个关键词，或清空搜索查看全部。</p>
+</aside>
+</div>
+<footer class="page-footer">离线报告 · 引用仅用于核对原话，整理观点不代替原文。未启用 JavaScript 时仍可点击引用和返回链接，悬停显示原生原话提示。</footer>
+<div id="citation-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+<div id="citation-tooltip" role="tooltip" tabindex="-1" hidden>
+<div class="tooltip-date"></div>
+<div class="tooltip-text"></div>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  // All report content comes from the already-escaped document, never executable data.
+  var search = document.getElementById('source-search');
+  var searchTools = document.getElementById('source-search-tools');
+  var count = document.getElementById('source-count');
+  var empty = document.getElementById('source-empty');
+  var status = document.getElementById('citation-status');
+  var tooltip = document.getElementById('citation-tooltip');
+  var tooltipDate = tooltip && tooltip.querySelector('.tooltip-date');
+  var tooltipText = tooltip && tooltip.querySelector('.tooltip-text');
+  if (!search || !searchTools || !count || !empty || !status || !tooltipDate || !tooltipText) return;
+
+  var cards = Array.from(document.querySelectorAll('#source-list .source-card[id]'));
+  var citations = Array.from(document.querySelectorAll('a.citation[data-source]'));
+  var sourceMap = new Map();
+  var citationMap = new Map();
+  var entries = cards.map(function (card) {
+    sourceMap.set(card.id, card);
+    var original = card.querySelector('.original-text');
+    var label = card.querySelector('.source-label');
+    return { card: card, text: normalize((original ? original.textContent : '') + ' ' + (card.getAttribute('data-date') || '') + ' ' + (card.getAttribute('data-number') || '') + ' ' + (label ? label.textContent : '') + ' ' + card.id) };
+  });
+  citations.forEach(function (citation) { if (citation.id) citationMap.set(citation.id, citation); });
+
+  var activeTrigger = null;
+  var activeCard = null;
+  var hoveredTrigger = null;
+  var tooltipHovered = false;
+  var dismissed = new WeakSet();
+  var closeTimer = 0;
+  var navigationFrame = 0;
+  var pendingJump = null;
+  var lastHashTarget = null;
+
+  function normalize(value) { return value.normalize('NFKC').toLocaleLowerCase(); }
+  function announce(message) { status.textContent = message; }
+  function sourceNumber(card) { return card.getAttribute('data-number') || '?'; }
+  function focusWithoutScroll(element) {
+    if (element && document.activeElement !== element) element.focus({ preventScroll: true });
+  }
+  function clearCloseTimer() { window.clearTimeout(closeTimer); closeTimer = 0; }
+  function addDescription(citation) {
+    var ids = (citation.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+    if (ids.indexOf(tooltip.id) === -1) ids.push(tooltip.id);
+    citation.setAttribute('aria-describedby', ids.join(' '));
+  }
+  function removeDescription(citation) {
+    var ids = (citation.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (id) { return id && id !== tooltip.id; });
+    if (ids.length) citation.setAttribute('aria-describedby', ids.join(' '));
+    else citation.removeAttribute('aria-describedby');
+  }
+  function hidePreview() {
+    clearCloseTimer();
+    if (activeTrigger) removeDescription(activeTrigger);
+    activeTrigger = null;
+    tooltipHovered = false;
+    tooltip.hidden = true;
+  }
+  function keepPreviewOpen() {
+    return activeTrigger && (hoveredTrigger === activeTrigger || tooltipHovered || document.activeElement === activeTrigger || tooltip.contains(document.activeElement));
+  }
+  function scheduleClose() {
+    clearCloseTimer();
+    // The gap is deliberately traversable, including diagonal pointer movement.
+    closeTimer = window.setTimeout(function () { if (!keepPreviewOpen()) hidePreview(); }, 320);
+  }
+  function releaseDismissal(citation) {
+    if (hoveredTrigger !== citation && document.activeElement !== citation && !tooltip.contains(document.activeElement)) dismissed.delete(citation);
+  }
+  function positionPreview() {
+    if (!activeTrigger || tooltip.hidden) return;
+    var viewport = window.visualViewport;
+    var width = viewport ? viewport.width : document.documentElement.clientWidth;
+    var height = viewport ? viewport.height : window.innerHeight;
+    var originX = viewport ? viewport.offsetLeft : 0;
+    var originY = viewport ? viewport.offsetTop : 0;
+    var gap = Math.min(12, width / 4, height / 4);
+    var leftEdge = originX + gap;
+    var topEdge = originY + gap;
+    var rightEdge = originX + width - gap;
+    var bottomEdge = originY + height - gap;
+    var triggerRect = activeTrigger.getBoundingClientRect();
+    if (triggerRect.bottom < topEdge || triggerRect.top > bottomEdge || triggerRect.right < leftEdge || triggerRect.left > rightEdge) {
+      dismissPreview();
+      return;
+    }
+    // CSSOM property assignment avoids injecting a style attribute string.
+    tooltip.style.maxWidth = Math.max(1, width - gap * 2) + 'px';
+    tooltip.style.maxHeight = Math.max(1, Math.min(432, height - gap * 2)) + 'px';
+    var popup = tooltip.getBoundingClientRect();
+    var belowSpace = bottomEdge - triggerRect.bottom - 8;
+    var aboveSpace = triggerRect.top - topEdge - 8;
+    var useBelow = popup.height <= belowSpace || (popup.height > aboveSpace && belowSpace >= aboveSpace);
+    var available = useBelow ? belowSpace : aboveSpace;
+    // Prefer a scrollable preview beside the link, rather than obscuring it.
+    if (available >= 96) {
+      tooltip.style.maxHeight = Math.min(432, available) + 'px';
+      popup = tooltip.getBoundingClientRect();
+    }
+    var left = Math.max(leftEdge, Math.min(triggerRect.left, rightEdge - popup.width));
+    var top = useBelow ? triggerRect.bottom + 8 : triggerRect.top - popup.height - 8;
+    top = Math.max(topEdge, Math.min(top, bottomEdge - popup.height));
+    tooltip.style.left = left + 'px';
+    tooltip.style.top = top + 'px';
+  }
+  function showPreview(citation) {
+    if (dismissed.has(citation)) return;
+    var card = sourceMap.get(citation.getAttribute('data-source'));
+    if (!card) return;
+    clearCloseTimer();
+    if (activeTrigger && activeTrigger !== citation) removeDescription(activeTrigger);
+    if (activeTrigger !== citation) {
+      var original = card.querySelector('.original-text');
+      tooltipDate.textContent = '引用 [' + sourceNumber(card) + ']' + (card.getAttribute('data-date') ? ' · ' + card.getAttribute('data-date') : '');
+      tooltipText.textContent = original ? original.textContent : '此条原文暂缺，请核对原文列表。';
+      tooltip.scrollTop = 0;
+    }
+    activeTrigger = citation;
+    tooltip.hidden = false;
+    addDescription(citation);
+    positionPreview();
+  }
+  function dismissPreview() {
+    var trigger = activeTrigger;
+    if (!trigger) return;
+    var wasInside = tooltip.contains(document.activeElement);
+    dismissed.add(trigger);
+    hidePreview();
+    if (wasInside) focusWithoutScroll(trigger);
+    releaseDismissal(trigger);
+  }
+  function applySearch() {
+    var terms = normalize(search.value).trim().split(/\s+/).filter(Boolean);
+    var visible = 0;
+    entries.forEach(function (entry) {
+      var matches = terms.every(function (term) { return entry.text.indexOf(term) !== -1; });
+      entry.card.hidden = !matches;
+      if (matches) visible += 1;
+    });
+    count.textContent = terms.length ? '显示 ' + visible + ' / ' + cards.length + ' 条原文' : '共 ' + cards.length + ' 条原文 · 全部显示';
+    empty.hidden = visible !== 0;
+  }
+  function restoreAllSources() {
+    var changed = search.value !== '' || cards.some(function (card) { return card.hidden; });
+    if (changed) { search.value = ''; applySearch(); }
+    return changed;
+  }
+  function highlight(card) {
+    if (activeCard && activeCard !== card) activeCard.classList.remove('is-active');
+    activeCard = card;
+    if (card) card.classList.add('is-active');
+  }
+  function hashTargetId() {
+    try { return decodeURIComponent(window.location.hash.slice(1)); }
+    catch (error) { return ''; }
+  }
+  function followHash() {
+    navigationFrame = 0;
+    var id = hashTargetId();
+    var card = sourceMap.get(id);
+    var citation = citationMap.get(id);
+    if (card) {
+      var wasHidden = card.hidden;
+      var cleared = wasHidden ? restoreAllSources() : false;
+      var jump = pendingJump && pendingJump.targetId === id ? pendingJump : null;
+      highlight(card);
+      focusWithoutScroll(card);
+      // Only repair native scrolling when filtering had hidden the anchor target.
+      if (wasHidden) card.scrollIntoView({ block: 'start', behavior: 'auto' });
+      if (id !== lastHashTarget || jump) {
+        var notice = (cleared || (jump && jump.cleared)) ? '已清除原文筛选，显示全部 ' + cards.length + ' 条。' : '';
+        announce(notice + '已定位引用 [' + sourceNumber(card) + '] 的原文，可用返回链接回到观点。');
+      }
+    } else if (citation) {
+      highlight(null);
+      focusWithoutScroll(citation);
+      if (id !== lastHashTarget) announce('已回到' + citation.textContent + '所在观点。');
+    } else if (id === 'summary') {
+      highlight(null);
+      focusWithoutScroll(document.getElementById('summary'));
+      if (id !== lastHashTarget) announce('已回到观点整理。');
+    } else {
+      highlight(null);
+    }
+    pendingJump = null;
+    lastHashTarget = id;
+  }
+  function queueHashNavigation() {
+    if (navigationFrame) window.cancelAnimationFrame(navigationFrame);
+    navigationFrame = window.requestAnimationFrame(followHash);
+  }
+  function unmodifiedActivation(event) {
+    return !event.defaultPrevented && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
+  }
+
+  try {
+    citations.forEach(function (citation) {
+      if (!sourceMap.has(citation.getAttribute('data-source'))) return;
+      citation.addEventListener('pointerenter', function (event) {
+        if (event.pointerType === 'touch') return;
+        hoveredTrigger = citation;
+        showPreview(citation);
+      });
+      citation.addEventListener('pointerleave', function (event) {
+        if (event.pointerType === 'touch') return;
+        if (hoveredTrigger === citation) hoveredTrigger = null;
+        releaseDismissal(citation);
+        scheduleClose();
+      });
+      citation.addEventListener('focus', function () { showPreview(citation); });
+      citation.addEventListener('blur', function () {
+        window.setTimeout(function () { releaseDismissal(citation); scheduleClose(); }, 0);
+      });
+      citation.addEventListener('keydown', function (event) {
+        if (event.altKey && event.key === 'ArrowDown') {
+          showPreview(citation);
+          if (activeTrigger === citation && !tooltip.hidden) {
+            event.preventDefault();
+            focusWithoutScroll(tooltip);
+          }
+        }
+      });
+    });
+    tooltip.addEventListener('pointerenter', function (event) {
+      if (event.pointerType === 'touch') return;
+      tooltipHovered = true;
+      clearCloseTimer();
+    });
+    tooltip.addEventListener('pointerleave', function (event) {
+      if (event.pointerType === 'touch') return;
+      tooltipHovered = false;
+      scheduleClose();
+    });
+    tooltip.addEventListener('focusin', clearCloseTimer);
+    tooltip.addEventListener('focusout', scheduleClose);
+    tooltip.addEventListener('keydown', function (event) {
+      // Tab leaves the floating preview at its originating link, not at page end.
+      if (event.key === 'Tab' && activeTrigger) {
+        event.preventDefault();
+        focusWithoutScroll(activeTrigger);
+      }
+    });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && activeTrigger) { event.preventDefault(); dismissPreview(); }
+    });
+    document.addEventListener('click', function (event) {
+      if (!unmodifiedActivation(event) || !(event.target instanceof Element)) return;
+      var anchor = event.target.closest('a[href]');
+      if (!anchor) return;
+      if (anchor.classList.contains('citation')) {
+        var card = sourceMap.get(anchor.getAttribute('data-source'));
+        hidePreview();
+        if (!card) { announce('此引用没有对应原文，请检查引用映射。'); return; }
+        var cleared = restoreAllSources();
+        var back = card.querySelector('a.source-back');
+        if (back && anchor.id) {
+          back.setAttribute('href', '#' + encodeURIComponent(anchor.id));
+          back.textContent = '返回刚才观点';
+        }
+        pendingJump = { targetId: card.id, cleared: cleared };
+        highlight(card);
+        // Do not cancel default: real anchors preserve history and touch/Enter behavior.
+        queueHashNavigation();
+      } else if (anchor.classList.contains('source-back') || anchor.closest('.backlinks') || anchor.getAttribute('href') === '#summary') {
+        hidePreview();
+        queueHashNavigation();
+      }
+    });
+    search.addEventListener('input', function () { hidePreview(); applySearch(); });
+    window.addEventListener('hashchange', function () { hidePreview(); queueHashNavigation(); });
+    window.addEventListener('popstate', function () { hidePreview(); queueHashNavigation(); });
+    window.addEventListener('resize', positionPreview);
+    // Keep previews attached to their links; scrolling inside the popup stays usable.
+    document.addEventListener('scroll', function (event) {
+      if (event.target === tooltip || tooltip.contains(event.target)) return;
+      positionPreview();
+    }, true);
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', positionPreview);
+      window.visualViewport.addEventListener('scroll', positionPreview);
+    }
+    applySearch();
+    search.disabled = false;
+    searchTools.hidden = false;
+    queueHashNavigation();
+    // Remove native hints only after every custom handler has been registered.
+    citations.forEach(function (citation) {
+      if (sourceMap.has(citation.getAttribute('data-source'))) citation.removeAttribute('title');
+    });
+  } catch (error) {
+    // Native hrefs and unremoved title text remain the fail-safe, without DOM rewriting.
+    hidePreview();
+    search.disabled = true;
+    searchTools.hidden = true;
+    cards.forEach(function (card) { card.hidden = false; });
+    count.textContent = '共 ' + cards.length + ' 条原文 · 请直接点击引用核对';
+    empty.hidden = true;
+  }
+}());
+</script>
+</body>
+</html>

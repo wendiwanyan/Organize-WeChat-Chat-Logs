@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" fill="none">
+  <title>微信聊天整理 — conversation, digest, citations</title>
+  <desc>Original jade macOS tile with a mint conversation ribbon, white folded summary page, and amber quotation seal. No official WeChat logo or external artwork.</desc>
+  <defs>
+    <linearGradient id="jade" x1="145" y1="90" x2="870" y2="965" gradientUnits="userSpaceOnUse"><stop stop-color="#25B48D"/><stop offset=".5" stop-color="#0A8873"/><stop offset="1" stop-color="#075A53"/></linearGradient>
+    <radialGradient id="glow" cx="232" cy="172" r="640" gradientUnits="userSpaceOnUse"><stop stop-color="#A1FFE0" stop-opacity=".21"/><stop offset="1" stop-color="#A1FFE0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mint" x1="235" y1="310" x2="600" y2="720" gradientUnits="userSpaceOnUse"><stop stop-color="#C7FAE6"/><stop offset="1" stop-color="#7EDDBE"/></linearGradient>
+    <linearGradient id="paper" x1="420" y1="260" x2="755" y2="774" gradientUnits="userSpaceOnUse"><stop stop-color="white"/><stop offset="1" stop-color="#ECF8F1"/></linearGradient>
+    <linearGradient id="amber" x1="689" y1="648" x2="788" y2="785" gradientUnits="userSpaceOnUse"><stop stop-color="#FFDC79"/><stop offset="1" stop-color="#F4AD32"/></linearGradient>
+    <filter id="tileShadow" x="0" y="0" width="1024" height="1024" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="13" stdDeviation="11.5" flood-color="#003B34" flood-opacity=".19"/></filter>
+    <filter id="bubbleShadow" x="145" y="260" width="620" height="530" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="14" stdDeviation="11.5" flood-color="#003F37" flood-opacity=".18"/></filter>
+    <filter id="pageShadow" x="320" y="190" width="520" height="660" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="18" stdDeviation="15" flood-color="#003F38" flood-opacity=".25"/></filter>
+    <filter id="badgeShadow" x="630" y="610" width="220" height="220" filterUnits="userSpaceOnUse"><feDropShadow dx="0" dy="9" stdDeviation="7.5" flood-color="#78520E" flood-opacity=".23"/></filter>
+  </defs>
+  <rect x="64" y="64" width="896" height="896" rx="202" fill="url(#jade)" filter="url(#tileShadow)"/>
+  <rect x="64" y="64" width="896" height="896" rx="202" fill="url(#glow)"/>
+  <rect x="66" y="66" width="892" height="892" rx="200" stroke="#D2FFEF" stroke-opacity=".18" stroke-width="3"/>
+  <path d="M302 308H596C648 308 690 350 690 402V560C690 612 648 654 596 654H352C317 686 279 711 244 722C232 726 225 717 231 706C246 675 251 654 252 636C224 619 208 592 208 560V402C208 350 250 308 302 308Z" fill="url(#mint)" filter="url(#bubbleShadow)"/>
+  <path d="M435 236H662C670 236 677 239 682 244L764 326C769 331 772 338 772 346V722C772 751 749 774 720 774H435C406 774 383 751 383 722V288C383 259 406 236 435 236Z" fill="url(#paper)" filter="url(#pageShadow)"/>
+  <path d="M665 238L770 343H693C678 343 665 330 665 315Z" fill="#D0EBDE"/>
+  <rect x="438" y="365" width="104" height="22" rx="11" fill="#26967C"/>
+  <g fill="#176E60"><rect x="438" y="440" width="264" height="24" rx="12"/><rect x="438" y="506" width="224" height="24" rx="12"/><rect x="438" y="572" width="184" height="24" rx="12"/></g>
+  <rect x="438" y="674" width="116" height="17" rx="8.5" fill="#B3D6C8"/>
+  <rect x="668" y="641" width="142" height="142" rx="43" fill="url(#amber)" filter="url(#badgeShadow)"/>
+  <g fill="#805019"><path id="quote" d="M704 683H728C730 683 731 684 731 686V713C731 728 722 739 708 742L704 733C713 729 716 723 716 715H704C702 715 701 714 701 712V686C701 684 702 683 704 683Z"/><use href="#quote" transform="translate(46)"/></g>
+</svg>
